@@ -176,13 +176,13 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#0a0a0a] pt-20"
+      className="relative flex min-h-screen items-center overflow-x-clip bg-[#0a0a0a] pt-20 pb-24"
     >
       {/* Seamless Full-Bleed Right-Aligned Robotics Visual + Locked Arc Reactor */}
       <div
         data-hero-visual
         ref={visualRef}
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-end overflow-hidden bg-[#0a0a0a]"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-end overflow-visible bg-[#0a0a0a]"
       >
         <div className="relative aspect-[16/9] min-h-full min-w-full shrink-0">
           <img
@@ -239,7 +239,7 @@ export function Hero() {
             </button>
 
             {/* Positioned BELOW wrapper with absolute top-full so it NEVER shifts circle center */}
-            <div className="absolute top-full left-1/2 mt-5 flex -translate-x-1/2 flex-col items-center gap-3">
+            <div className="absolute top-full left-1/2 z-30 mt-4 flex -translate-x-1/2 flex-col items-center gap-2.5">
               <a
                 href="#about"
                 data-hero-scroll
