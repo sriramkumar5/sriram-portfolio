@@ -238,8 +238,8 @@ export function Hero() {
               />
             </button>
 
-            {/* Positioned BELOW wrapper with absolute top-full so it NEVER shifts circle center */}
-            <div className="absolute top-full left-1/2 z-30 mt-4 flex -translate-x-1/2 flex-col items-center gap-2.5">
+            {/* Positioned cleanly ABOVE bottom fold inside the chest reactor stack */}
+            <div className="absolute -bottom-16 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2">
               <a
                 href="#about"
                 data-hero-scroll
