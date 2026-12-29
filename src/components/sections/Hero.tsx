@@ -8,8 +8,8 @@ import { portfolio } from "@/data/portfolio";
 const HERO_IMAGE = {
   src: "/images/sriram-robot.jpg",
   alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
-  /** Exact percentage coordinates inside the 16:9 image itself — locked across ALL screen sizes */
-  corePos: "left-[71.6%] top-[85.8%]",
+  /** Pixel-measured exact center of chest reactor in 1344x756 (16:9) image */
+  corePos: "left-[70.98%] top-[83.75%]",
 };
 
 export function Hero() {
@@ -192,54 +192,75 @@ export function Hero() {
             className="h-full w-full object-fill opacity-95 transition-opacity duration-500"
           />
 
-          {/* Automatic Chest Arc Reactor — LOCKED inside the 16:9 image coordinate system */}
-          <button
-            type="button"
+          {/* Automatic Chest Arc Reactor — Single Shared Parent Locked to 1344x756 Image */}
+          <div
             data-hero-reactor
-            onClick={() => setReactorOpen((prev) => !prev)}
-            aria-label="Open Sriram Kumar holographic profile"
-            aria-expanded={reactorOpen}
-            className={`pointer-events-auto group absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:flex ${current.corePos}`}
+            className={`pointer-events-auto absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${current.corePos}`}
           >
-            {/* Auto Double-Tap Shockwave Ring 1 */}
-            <span
-              data-tap-ring
-              data-tap-ring-1
-              aria-hidden="true"
-              className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#f2d06b]"
-            />
-            {/* Auto Double-Tap Shockwave Ring 2 */}
-            <span
-              data-tap-ring
-              data-tap-ring-2
-              aria-hidden="true"
-              className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#fff0b3]"
-            />
-            {/* Energy Flash */}
-            <span
-              data-energy-flash
-              aria-hidden="true"
-              className="pointer-events-none absolute h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)]"
-            />
-            {/* Rotating concentric gold reactor ring matched to chest armor */}
-            <span
-              aria-hidden="true"
-              className="h-32 w-32 rounded-full border border-dashed border-[#f2d06b]/85 bg-[#d4af37]/8 shadow-[0_0_40px_rgba(212,175,55,0.55),inset_0_0_24px_rgba(242,208,107,0.45)] backdrop-blur-[1px] transition-transform duration-500 group-hover:scale-105"
-            />
-            {/* Inner glowing core */}
-            <span
-              data-reactor-core
-              aria-hidden="true"
-              className="absolute h-6 w-6 rounded-full bg-[radial-gradient(circle,#fff6cf_0%,#f2d06b_45%,#d4af37_100%)] shadow-[0_0_24px_rgba(242,208,107,0.95)]"
-            />
-            {/* Live status badge */}
-            <span className="pointer-events-none absolute top-[116px] z-30 whitespace-nowrap rounded-sm border border-[#d4af37]/45 bg-[#0a0a0a]/90 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#f2d06b] uppercase backdrop-blur-md">
-              {coreStatus === "standby" && "Standby"}
-              {coreStatus === "tap1" && "Tap 1 · Initializing"}
-              {coreStatus === "tap2" && "Tap 2 · Activating"}
-              {coreStatus === "active" && "Core Online"}
-            </span>
-          </button>
+            {/* Shared Circle Stage: Outer Ring & Inner Orb share exact 50%/50% center */}
+            <button
+              type="button"
+              onClick={() => setReactorOpen((prev) => !prev)}
+              aria-label="Open Sriram Kumar holographic profile"
+              aria-expanded={reactorOpen}
+              className="group relative flex h-[100px] w-[100px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+            >
+              {/* Auto Double-Tap Shockwave Ring 1 */}
+              <span
+                data-tap-ring
+                data-tap-ring-1
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f2d06b] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+              />
+              {/* Auto Double-Tap Shockwave Ring 2 */}
+              <span
+                data-tap-ring
+                data-tap-ring-2
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#fff0b3] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+              />
+              {/* Energy Flash */}
+              <span
+                data-energy-flash
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[120px] w-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)] md:h-[150px] md:w-[150px] lg:h-[180px] lg:w-[180px]"
+              />
+              {/* Outer Dotted Golden Ring: 100px mobile / 130px tablet / 160px desktop */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full border-2 border-dotted border-[#f2d06b]/90 bg-[#d4af37]/5 shadow-[0_0_40px_rgba(212,175,55,0.45),inset_0_0_24px_rgba(242,208,107,0.3)] [animation-duration:3.5s] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+              />
+              {/* Inner Glowing Yellow Orb: 22px mobile / 26px tablet / 32px desktop */}
+              <span
+                data-reactor-core
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[22px] w-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#fff6cf_0%,#f2d06b_48%,#d4af37_100%)] shadow-[0_0_28px_rgba(242,208,107,0.95)] md:h-[26px] md:w-[26px] lg:h-[32px] lg:w-[32px]"
+              />
+            </button>
+
+            {/* Vertically aligned SCROLL DOWN + CORE ONLINE */}
+            <div className="mt-3 flex flex-col items-center gap-2">
+              <a
+                href="#about"
+                data-hero-scroll
+                aria-label="Scroll down to About section"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] tracking-[0.24em] text-[#d6d1c6] uppercase transition-colors hover:text-[#f2d06b]"
+              >
+                <span>Scroll Down</span>
+                <ArrowDown className="h-3 w-3 text-[#d4af37]" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setReactorOpen((prev) => !prev)}
+                className="whitespace-nowrap rounded-sm border border-[#d4af37]/50 bg-[#0a0a0a]/90 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#f2d06b] uppercase backdrop-blur-md transition-colors hover:border-[#f2d06b]"
+              >
+                {coreStatus === "standby" && "Standby"}
+                {coreStatus === "tap1" && "Tap 1 · Initializing"}
+                {coreStatus === "tap2" && "Tap 2 · Activating"}
+                {coreStatus === "active" && "Core Online"}
+              </button>
+            </div>
+          </div>
         </div>
 
         <div
@@ -396,19 +417,7 @@ export function Hero() {
         </div>
       ) : null}
 
-      {/* Bottom Scroll Down Indicator (Left-aligned on desktop so it never overlaps chest reactor) */}
-      <a
-        href="#about"
-        data-hero-scroll
-        aria-label="Scroll down to About section"
-        className="group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] tracking-[0.26em] text-[#9a958a] uppercase transition-colors hover:text-[#f2d06b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:left-12 md:translate-x-0 md:flex-row"
-      >
-        <span>Scroll Down</span>
-        <ArrowDown
-          className="h-3.5 w-3.5 text-[#d4af37] transition-transform duration-300 group-hover:translate-y-1"
-          aria-hidden="true"
-        />
-      </a>
+      {/* Bottom Spacer (Scroll Down now sits cleanly aligned under the chest reactor) */}
     </section>
   );
 }
