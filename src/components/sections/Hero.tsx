@@ -9,7 +9,7 @@ const HERO_IMAGE = {
   src: "/images/sriram-robot.jpg",
   alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
   /** Exact center of bright circular reactor (885..1019 x 578..713) in 1344x756 image */
-  corePos: "left-[70.83%] top-[85.38%]",
+  corePos: "left-[70.4%] top-[84.6%]",
 };
 
 export function Hero() {
@@ -195,7 +195,7 @@ export function Hero() {
           {/* Automatic Chest Arc Reactor — Wrapper size equals ONLY the circle so -translate-y-1/2 is EXACT */}
           <div
             data-hero-reactor
-            className={`pointer-events-auto absolute z-20 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px] ${current.corePos}`}
+            className={`pointer-events-auto absolute z-20 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 md:h-[126px] md:w-[126px] lg:h-[144px] lg:w-[144px] ${current.corePos}`}
           >
             {/* Shared Circle Stage: Outer Ring & Inner Orb share exact 50%/50% center */}
             <button
@@ -238,8 +238,8 @@ export function Hero() {
               />
             </button>
 
-            {/* Positioned cleanly ABOVE bottom fold inside the chest reactor stack */}
-            <div className="absolute -bottom-16 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2">
+            {/* Positioned cleanly BELOW ring and ABOVE bottom fold */}
+            <div className="absolute top-full left-1/2 z-30 mt-2 flex -translate-x-1/2 flex-col items-center gap-1.5">
               <a
                 href="#about"
                 data-hero-scroll
