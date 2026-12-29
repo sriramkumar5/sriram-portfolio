@@ -9,7 +9,7 @@ const HERO_IMAGE = {
   src: "/images/sriram-robot.jpg",
   alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
   /** Exact percentage coordinates inside the 16:9 image itself — locked across ALL screen sizes */
-  corePos: "left-[68.4%] top-[84.6%]",
+  corePos: "left-[71.6%] top-[85.8%]",
 };
 
 export function Hero() {
@@ -396,12 +396,12 @@ export function Hero() {
         </div>
       ) : null}
 
-      {/* Bottom Scroll Down Indicator */}
+      {/* Bottom Scroll Down Indicator (Left-aligned on desktop so it never overlaps chest reactor) */}
       <a
         href="#about"
         data-hero-scroll
         aria-label="Scroll down to About section"
-        className="group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] tracking-[0.26em] text-[#9a958a] uppercase transition-colors hover:text-[#f2d06b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b]"
+        className="group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] tracking-[0.26em] text-[#9a958a] uppercase transition-colors hover:text-[#f2d06b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:left-12 md:translate-x-0 md:flex-row"
       >
         <span>Scroll Down</span>
         <ArrowDown
