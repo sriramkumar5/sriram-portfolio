@@ -157,13 +157,13 @@ export const portfolio = {
 
   experience: [
     {
-      id: "sanklad-digital",
-      company: "Sanklad Digital Pvt Ltd",
-      role: "Software Engineer",
-      employmentType: "Full-time",
-      period: "August 2025 – August 2026",
+      id: "freelance",
+      company: "Independent / Freelance",
+      role: "Full Stack & AI Developer",
+      employmentType: "Freelance",
+      period: "Available for Projects",
       highlights: [
-        "Full-time Software Engineer contributing to full-stack web applications and AI-enabled software workflows.",
+        "Building custom full-stack web applications, LLM/RAG workflows, and AI-powered digital products for startups and clients.",
       ],
     },
   ] satisfies ExperienceItem[],

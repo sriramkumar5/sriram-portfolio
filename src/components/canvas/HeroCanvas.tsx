@@ -3,7 +3,7 @@
 import React, { Component, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
-import { GoldSculpture } from "./GoldSculpture";
+import { HumanRobotCollaboration } from "./HumanRobotCollaboration";
 import { AmbientParticles } from "./AmbientParticles";
 
 interface ErrorBoundaryState {
@@ -177,7 +177,7 @@ export function HeroCanvas({ scrollProgressRef }: HeroCanvasProps) {
             />
           </Environment>
 
-          <GoldSculpture
+          <HumanRobotCollaboration
             reducedMotion={reducedMotion}
             isMobile={isMobile}
             pointerRef={pointerRef}

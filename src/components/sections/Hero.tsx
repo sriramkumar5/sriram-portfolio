@@ -1,28 +1,29 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
-import { gsap, ScrollTrigger, registerGsap, prefersReducedMotion } from "@/lib/gsap";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, RotateCcw, X } from "lucide-react";
+import { gsap, registerGsap, prefersReducedMotion } from "@/lib/gsap";
+import { portfolio } from "@/data/portfolio";
 
-const HeroCanvas = dynamic(
-  () => import("@/components/canvas/HeroCanvas").then((mod) => mod.HeroCanvas),
-  {
-    ssr: false,
-    loading: () => (
-      <div
-        className="flex h-full w-full items-center justify-center"
-        aria-hidden="true"
-      >
-        <div className="h-56 w-56 rounded-full border border-[#d4af37]/20 bg-[radial-gradient(circle,rgba(212,175,55,0.14),transparent_70%)] sm:h-72 sm:w-72" />
-      </div>
-    ),
-  }
-);
+const HERO_IMAGE = {
+  src: "/images/sriram-robot.jpg",
+  alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
+  corePos: "left-[70.6%] top-[87.6%]",
+};
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const scrollProgressRef = useRef(0);
+  const visualRef = useRef<HTMLDivElement>(null);
+  const [reactorOpen, setReactorOpen] = useState(false);
+  const [sequenceKey, setSequenceKey] = useState(0);
+  const [coreStatus, setCoreStatus] = useState<
+    "standby" | "tap1" | "tap2" | "active"
+  >("standby");
+
+  const replaySequence = useCallback(() => {
+    setCoreStatus("standby");
+    setSequenceKey((k) => k + 1);
+  }, []);
 
   useEffect(() => {
     registerGsap();
@@ -30,67 +31,145 @@ export function Hero() {
     if (!el) return;
 
     if (prefersReducedMotion()) {
+      setCoreStatus("active");
+      gsap.set(
+        [
+          "[data-hero-visual]",
+          "[data-hero-reactor]",
+          "[data-hero-intro]",
+          "[data-hero-name-1]",
+          "[data-hero-name-2]",
+          "[data-hero-subtitle]",
+          "[data-hero-cta]",
+          "[data-hero-scroll]",
+        ],
+        { opacity: 1, y: 0, scale: 1 }
+      );
       return;
     }
 
     const ctx = gsap.context(() => {
+      // Hide intro text initially so ONLY the robot appears first
+      gsap.set(
+        [
+          "[data-hero-intro]",
+          "[data-hero-name-1]",
+          "[data-hero-name-2]",
+          "[data-hero-subtitle]",
+          "[data-hero-cta]",
+          "[data-hero-scroll]",
+        ],
+        { opacity: 0, y: 26 }
+      );
+      gsap.set("[data-tap-ring]", { opacity: 0, scale: 0.4 });
+      gsap.set("[data-energy-flash]", { opacity: 0, scale: 0.3 });
+
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
+      // 1. Robot stands calmly on load
       tl.fromTo(
-        "[data-hero-canvas]",
-        { opacity: 0, scale: 0.92 },
-        { opacity: 1, scale: 1, duration: 1.15 }
+        "[data-hero-visual]",
+        { opacity: 0, scale: 1.04 },
+        { opacity: 1, scale: 1, duration: 0.85 }
       )
         .fromTo(
+          "[data-hero-reactor]",
+          { opacity: 0, scale: 0.7 },
+          { opacity: 1, scale: 1, duration: 0.5 },
+          "-=0.3"
+        )
+        // 2. Automatic Double-Tap #1 on chest core
+        .call(() => setCoreStatus("tap1"))
+        .fromTo(
+          "[data-tap-ring-1]",
+          { opacity: 0.95, scale: 0.5 },
+          { opacity: 0, scale: 2.6, duration: 0.48, ease: "power2.out" }
+        )
+        .to(
+          "[data-reactor-core]",
+          { scale: 1.45, duration: 0.14, yoyo: true, repeat: 1 },
+          "<"
+        )
+        // 3. Automatic Double-Tap #2 on chest core
+        .call(() => setCoreStatus("tap2"), [], "+=0.08")
+        .fromTo(
+          "[data-tap-ring-2]",
+          { opacity: 1, scale: 0.5 },
+          { opacity: 0, scale: 3.4, duration: 0.58, ease: "power2.out" }
+        )
+        .to(
+          "[data-reactor-core]",
+          { scale: 1.7, duration: 0.16, yoyo: true, repeat: 1 },
+          "<"
+        )
+        // 4. Gold energy burst & core online
+        .fromTo(
+          "[data-energy-flash]",
+          { opacity: 0.75, scale: 0.3 },
+          { opacity: 0, scale: 4.2, duration: 0.75, ease: "power2.out" },
+          "-=0.3"
+        )
+        .call(() => setCoreStatus("active"), [], "-=0.55")
+        // 5. ONLY AFTER double-tap: reveal "HELLO, I'M SRIRAM KUMAR"
+        .to(
           "[data-hero-intro]",
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.65 },
-          "-=0.85"
+          { opacity: 1, y: 0, duration: 0.5 },
+          "-=0.4"
         )
-        .fromTo(
+        .to(
           "[data-hero-name-1]",
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: 0.78 },
-          "-=0.45"
-        )
-        .fromTo(
-          "[data-hero-name-2]",
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: 0.78 },
-          "-=0.58"
-        )
-        .fromTo(
-          "[data-hero-subtitle]",
-          { opacity: 0, y: 20 },
           { opacity: 1, y: 0, duration: 0.65 },
-          "-=0.45"
+          "-=0.3"
         )
-        .fromTo(
+        .to(
+          "[data-hero-name-2]",
+          { opacity: 1, y: 0, duration: 0.65 },
+          "-=0.48"
+        )
+        .to(
+          "[data-hero-subtitle]",
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 },
+          "-=0.35"
+        )
+        .to(
           "[data-hero-cta]",
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          "-=0.42"
+          { opacity: 1, y: 0, duration: 0.5 },
+          "-=0.3"
         )
-        .fromTo(
+        .to(
           "[data-hero-scroll]",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.6 },
-          "-=0.25"
+          { opacity: 1, y: 0, duration: 0.45 },
+          "-=0.2"
         );
 
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-        onUpdate: (self) => {
-          scrollProgressRef.current = self.progress;
-        },
-      });
+      if (visualRef.current) {
+        gsap.to(visualRef.current, {
+          y: 44,
+          scale: 1.06,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
     }, el);
 
     return () => ctx.revert();
-  }, []);
+  }, [sequenceKey]);
+
+  useEffect(() => {
+    if (!reactorOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setReactorOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [reactorOpen]);
+
+  const current = HERO_IMAGE;
 
   return (
     <section
@@ -98,15 +177,80 @@ export function Hero() {
       ref={sectionRef}
       className="relative flex min-h-screen items-center overflow-hidden bg-[#0a0a0a] pt-20"
     >
-      {/* Subtle radial obsidian & warm gold atmosphere */}
+      {/* Seamless Full-Bleed Right-Aligned Robotics Visual */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_72%_48%,rgba(212,175,55,0.09),transparent_70%)]"
-      />
+        data-hero-visual
+        ref={visualRef}
+        className="pointer-events-none absolute inset-0 z-0"
+      >
+        <img
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          className="h-full w-full object-cover object-[72%_center] opacity-95 transition-opacity duration-500"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,0.88)_34%,rgba(10,10,10,0.2)_66%,rgba(10,10,10,0.68)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.65)_0%,transparent_20%,transparent_72%,#0a0a0a_100%)]"
+        />
+      </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-12">
-        {/* Left: Editorial Typography */}
-        <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6">
+      {/* Automatic Chest Arc Reactor (Double-Tap Sequence on Load) */}
+      <button
+        type="button"
+        data-hero-reactor
+        onClick={() => setReactorOpen((prev) => !prev)}
+        aria-label="Open Sriram Kumar holographic profile"
+        aria-expanded={reactorOpen}
+        className={`group absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:flex ${current.corePos}`}
+      >
+        {/* Auto Double-Tap Shockwave Ring 1 */}
+        <span
+          data-tap-ring
+          data-tap-ring-1
+          aria-hidden="true"
+          className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#f2d06b]"
+        />
+        {/* Auto Double-Tap Shockwave Ring 2 */}
+        <span
+          data-tap-ring
+          data-tap-ring-2
+          aria-hidden="true"
+          className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#fff0b3]"
+        />
+        {/* Energy Flash */}
+        <span
+          data-energy-flash
+          aria-hidden="true"
+          className="pointer-events-none absolute h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)]"
+        />
+        {/* Rotating concentric gold reactor ring matched to chest armor */}
+        <span
+          aria-hidden="true"
+          className="h-32 w-32 rounded-full border border-dashed border-[#f2d06b]/85 bg-[#d4af37]/8 shadow-[0_0_40px_rgba(212,175,55,0.55),inset_0_0_24px_rgba(242,208,107,0.45)] backdrop-blur-[1px] transition-transform duration-500 group-hover:scale-105"
+        />
+        {/* Inner glowing core */}
+        <span
+          data-reactor-core
+          aria-hidden="true"
+          className="absolute h-6 w-6 rounded-full bg-[radial-gradient(circle,#fff6cf_0%,#f2d06b_45%,#d4af37_100%)] shadow-[0_0_24px_rgba(242,208,107,0.95)]"
+        />
+        {/* Live status badge */}
+        <span className="pointer-events-none absolute top-[116px] z-30 whitespace-nowrap rounded-sm border border-[#d4af37]/45 bg-[#0a0a0a]/90 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#f2d06b] uppercase backdrop-blur-md">
+          {coreStatus === "standby" && "Standby"}
+          {coreStatus === "tap1" && "Tap 1 · Initializing"}
+          {coreStatus === "tap2" && "Tap 2 · Activating"}
+          {coreStatus === "active" && "Core Online"}
+        </span>
+      </button>
+
+      {/* Left Editorial Typography (Revealed AFTER auto double-tap) */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center px-6 py-16 sm:px-10 lg:px-12">
+        <div className="max-w-xl">
           <div
             data-hero-intro
             className="mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.28em] text-[#d4af37] uppercase"
@@ -126,22 +270,26 @@ export function Hero() {
 
           <p
             data-hero-subtitle
-            className="mt-6 max-w-md text-base font-light leading-relaxed tracking-wide text-[#9a958a] sm:text-lg"
+            className="mt-6 max-w-md text-base font-light leading-relaxed tracking-wide text-[#d6d1c6] sm:text-lg"
           >
-            Building intelligent digital experiences.
+            Building intelligent digital experiences — from full-stack AI
+            platforms to autonomous robotics workflows.
           </p>
 
           <p
             data-hero-subtitle
-            className="mt-2 font-mono text-[11px] tracking-[0.2em] text-[#6e6a61] uppercase"
+            className="mt-2 font-mono text-[11px] tracking-[0.2em] text-[#9a958a] uppercase"
           >
             Full Stack Developer · AI &amp; ML Applications
           </p>
 
-          <div data-hero-cta className="mt-10 flex flex-wrap items-center gap-5">
+          <div
+            data-hero-cta
+            className="mt-10 flex flex-wrap items-center gap-3.5"
+          >
             <a
               href="#work"
-              className="group inline-flex items-center gap-3 rounded-sm border border-[#d4af37]/60 bg-transparent px-7 py-3.5 font-mono text-[11px] font-medium tracking-[0.22em] text-[#f2d06b] uppercase transition-all duration-300 hover:border-[#f2d06b] hover:bg-[#d4af37]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
+              className="group inline-flex items-center gap-3 rounded-sm border border-[#d4af37]/70 bg-[#0a0a0a]/60 px-6 py-3 font-mono text-[11px] font-medium tracking-[0.2em] text-[#f2d06b] uppercase backdrop-blur-sm transition-all duration-300 hover:border-[#f2d06b] hover:bg-[#d4af37]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b]"
             >
               <span>Explore My Work</span>
               <ArrowRight
@@ -149,17 +297,100 @@ export function Hero() {
                 aria-hidden="true"
               />
             </a>
+
+            <button
+              type="button"
+              onClick={replaySequence}
+              className="inline-flex items-center gap-2 rounded-sm border border-[#d4af37]/35 bg-[#0a0a0a]/60 px-4 py-3 font-mono text-[11px] tracking-[0.16em] text-[#f5f3ee]/85 uppercase backdrop-blur-sm transition-all hover:border-[#f2d06b] hover:text-[#f2d06b]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Replay Intro</span>
+            </button>
           </div>
         </div>
-
-        {/* Right: Interactive 3D Metallic Sculpture */}
-        <div
-          data-hero-canvas
-          className="order-1 relative h-[320px] w-full sm:h-[420px] lg:order-2 lg:col-span-6 lg:h-[580px]"
-        >
-          <HeroCanvas scrollProgressRef={scrollProgressRef} />
-        </div>
       </div>
+
+      {/* Holographic Profile Projection Modal */}
+      {reactorOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reactor-profile-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0a]/75 p-4 backdrop-blur-md"
+          onClick={() => setReactorOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-xl overflow-hidden rounded-sm border border-[#f2d06b]/60 bg-[#0d0d10]/95 p-8 shadow-[0_0_80px_rgba(212,175,55,0.28)] sm:p-10"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f2d06b] to-transparent"
+            />
+            <div className="flex items-center justify-between gap-4 border-b border-[#d4af37]/20 pb-4">
+              <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.24em] text-[#f2d06b] uppercase">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#f2d06b] shadow-[0_0_12px_#f2d06b]" />
+                <span>Core Online · Identity Projection</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReactorOpen(false)}
+                aria-label="Close holographic profile"
+                className="flex h-8 w-8 items-center justify-center rounded-sm border border-[#d4af37]/30 text-[#9a958a] transition-colors hover:border-[#f2d06b] hover:text-[#f2d06b]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-7">
+              <p className="font-mono text-xs tracking-[0.24em] text-[#d4af37] uppercase">
+                Hello, I&apos;m
+              </p>
+              <h2
+                id="reactor-profile-title"
+                className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#f5f3ee] sm:text-5xl"
+              >
+                {portfolio.personal.name}
+              </h2>
+              <p className="mt-3 text-lg font-light text-[#f2d06b]">
+                Building intelligent digital experiences.
+              </p>
+              <p className="mt-1 font-mono text-[11px] tracking-[0.18em] text-[#9a958a] uppercase">
+                {portfolio.personal.title} · {portfolio.personal.location}
+              </p>
+              <p className="mt-5 text-sm leading-relaxed text-[#d6d1c6] sm:text-base">
+                {portfolio.personal.summary}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#d4af37]/15 pt-6">
+                <a
+                  href="#work"
+                  onClick={() => setReactorOpen(false)}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#d4af37] px-5 py-2.5 font-mono text-[11px] font-medium tracking-[0.18em] text-[#0a0a0a] uppercase transition-colors hover:bg-[#f2d06b]"
+                >
+                  View Projects
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={portfolio.personal.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm border border-[#d4af37]/35 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-[#f5f3ee] uppercase transition-colors hover:border-[#f2d06b] hover:text-[#f2d06b]"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={portfolio.personal.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm border border-[#d4af37]/35 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-[#f5f3ee] uppercase transition-colors hover:border-[#f2d06b] hover:text-[#f2d06b]"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* Bottom Scroll Down Indicator */}
       <a
