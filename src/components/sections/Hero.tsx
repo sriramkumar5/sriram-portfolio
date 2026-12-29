@@ -239,7 +239,7 @@ export function Hero() {
             </button>
 
             {/* Positioned cleanly BELOW ring and ABOVE bottom fold */}
-            <div className="absolute top-full left-1/2 z-30 mt-2 flex -translate-x-1/2 flex-col items-center gap-1.5">
+            <div className="absolute top-full left-1/2 z-30 mt-0.5 flex -translate-x-1/2 flex-col items-center gap-1">
               <a
                 href="#about"
                 data-hero-scroll
