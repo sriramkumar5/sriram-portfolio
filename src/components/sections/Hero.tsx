@@ -8,7 +8,8 @@ import { portfolio } from "@/data/portfolio";
 const HERO_IMAGE = {
   src: "/images/sriram-robot.jpg",
   alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
-  corePos: "left-[70.6%] top-[87.6%]",
+  /** Exact percentage coordinates inside the 16:9 image itself — locked across ALL screen sizes */
+  corePos: "left-[68.4%] top-[84.6%]",
 };
 
 export function Hero() {
@@ -177,76 +178,79 @@ export function Hero() {
       ref={sectionRef}
       className="relative flex min-h-screen items-center overflow-hidden bg-[#0a0a0a] pt-20"
     >
-      {/* Seamless Full-Bleed Right-Aligned Robotics Visual */}
+      {/* Seamless Full-Bleed Right-Aligned Robotics Visual + Locked Arc Reactor */}
       <div
         data-hero-visual
         ref={visualRef}
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-end overflow-hidden bg-[#0a0a0a]"
       >
-        <img
-          key={current.src}
-          src={current.src}
-          alt={current.alt}
-          className="h-full w-full object-cover object-[72%_center] opacity-95 transition-opacity duration-500"
+        <div className="relative aspect-[16/9] min-h-full min-w-full shrink-0">
+          <img
+            key={current.src}
+            src={current.src}
+            alt={current.alt}
+            className="h-full w-full object-fill opacity-95 transition-opacity duration-500"
+          />
+
+          {/* Automatic Chest Arc Reactor — LOCKED inside the 16:9 image coordinate system */}
+          <button
+            type="button"
+            data-hero-reactor
+            onClick={() => setReactorOpen((prev) => !prev)}
+            aria-label="Open Sriram Kumar holographic profile"
+            aria-expanded={reactorOpen}
+            className={`pointer-events-auto group absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:flex ${current.corePos}`}
+          >
+            {/* Auto Double-Tap Shockwave Ring 1 */}
+            <span
+              data-tap-ring
+              data-tap-ring-1
+              aria-hidden="true"
+              className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#f2d06b]"
+            />
+            {/* Auto Double-Tap Shockwave Ring 2 */}
+            <span
+              data-tap-ring
+              data-tap-ring-2
+              aria-hidden="true"
+              className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#fff0b3]"
+            />
+            {/* Energy Flash */}
+            <span
+              data-energy-flash
+              aria-hidden="true"
+              className="pointer-events-none absolute h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)]"
+            />
+            {/* Rotating concentric gold reactor ring matched to chest armor */}
+            <span
+              aria-hidden="true"
+              className="h-32 w-32 rounded-full border border-dashed border-[#f2d06b]/85 bg-[#d4af37]/8 shadow-[0_0_40px_rgba(212,175,55,0.55),inset_0_0_24px_rgba(242,208,107,0.45)] backdrop-blur-[1px] transition-transform duration-500 group-hover:scale-105"
+            />
+            {/* Inner glowing core */}
+            <span
+              data-reactor-core
+              aria-hidden="true"
+              className="absolute h-6 w-6 rounded-full bg-[radial-gradient(circle,#fff6cf_0%,#f2d06b_45%,#d4af37_100%)] shadow-[0_0_24px_rgba(242,208,107,0.95)]"
+            />
+            {/* Live status badge */}
+            <span className="pointer-events-none absolute top-[116px] z-30 whitespace-nowrap rounded-sm border border-[#d4af37]/45 bg-[#0a0a0a]/90 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#f2d06b] uppercase backdrop-blur-md">
+              {coreStatus === "standby" && "Standby"}
+              {coreStatus === "tap1" && "Tap 1 · Initializing"}
+              {coreStatus === "tap2" && "Tap 2 · Activating"}
+              {coreStatus === "active" && "Core Online"}
+            </span>
+          </button>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,0.88)_34%,rgba(10,10,10,0.2)_66%,rgba(10,10,10,0.68)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,0.88)_34%,rgba(10,10,10,0.2)_66%,rgba(10,10,10,0.68)_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.65)_0%,transparent_20%,transparent_72%,#0a0a0a_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,10,0.65)_0%,transparent_20%,transparent_72%,#0a0a0a_100%)]"
         />
       </div>
-
-      {/* Automatic Chest Arc Reactor (Double-Tap Sequence on Load) */}
-      <button
-        type="button"
-        data-hero-reactor
-        onClick={() => setReactorOpen((prev) => !prev)}
-        aria-label="Open Sriram Kumar holographic profile"
-        aria-expanded={reactorOpen}
-        className={`group absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:flex ${current.corePos}`}
-      >
-        {/* Auto Double-Tap Shockwave Ring 1 */}
-        <span
-          data-tap-ring
-          data-tap-ring-1
-          aria-hidden="true"
-          className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#f2d06b]"
-        />
-        {/* Auto Double-Tap Shockwave Ring 2 */}
-        <span
-          data-tap-ring
-          data-tap-ring-2
-          aria-hidden="true"
-          className="pointer-events-none absolute h-32 w-32 rounded-full border-2 border-[#fff0b3]"
-        />
-        {/* Energy Flash */}
-        <span
-          data-energy-flash
-          aria-hidden="true"
-          className="pointer-events-none absolute h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)]"
-        />
-        {/* Rotating concentric gold reactor ring matched to chest armor */}
-        <span
-          aria-hidden="true"
-          className="h-32 w-32 rounded-full border border-dashed border-[#f2d06b]/85 bg-[#d4af37]/8 shadow-[0_0_40px_rgba(212,175,55,0.55),inset_0_0_24px_rgba(242,208,107,0.45)] backdrop-blur-[1px] transition-transform duration-500 group-hover:scale-105"
-        />
-        {/* Inner glowing core */}
-        <span
-          data-reactor-core
-          aria-hidden="true"
-          className="absolute h-6 w-6 rounded-full bg-[radial-gradient(circle,#fff6cf_0%,#f2d06b_45%,#d4af37_100%)] shadow-[0_0_24px_rgba(242,208,107,0.95)]"
-        />
-        {/* Live status badge */}
-        <span className="pointer-events-none absolute top-[116px] z-30 whitespace-nowrap rounded-sm border border-[#d4af37]/45 bg-[#0a0a0a]/90 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-[#f2d06b] uppercase backdrop-blur-md">
-          {coreStatus === "standby" && "Standby"}
-          {coreStatus === "tap1" && "Tap 1 · Initializing"}
-          {coreStatus === "tap2" && "Tap 2 · Activating"}
-          {coreStatus === "active" && "Core Online"}
-        </span>
-      </button>
 
       {/* Left Editorial Typography (Revealed AFTER auto double-tap) */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center px-6 py-16 sm:px-10 lg:px-12">
