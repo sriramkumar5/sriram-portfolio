@@ -9,7 +9,7 @@ const HERO_IMAGE = {
   src: "/images/sriram-robot.jpg",
   alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
   /** Exact center of bright circular reactor (885..1019 x 578..713) in 1344x756 image */
-  corePos: "left-[70.4%] top-[84.6%]",
+  corePos: "left-[70.4%] top-[85.3%]",
 };
 
 export function Hero() {
