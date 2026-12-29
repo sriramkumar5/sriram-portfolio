@@ -176,7 +176,7 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-screen items-center overflow-x-clip bg-[#0a0a0a] pt-20 pb-24"
+      className="relative flex min-h-screen items-center overflow-x-clip bg-[#0a0a0a] pt-20 pb-36"
     >
       {/* Seamless Full-Bleed Right-Aligned Robotics Visual + Locked Arc Reactor */}
       <div
@@ -239,7 +239,7 @@ export function Hero() {
             </button>
 
             {/* Positioned cleanly BELOW ring and ABOVE bottom fold */}
-            <div className="absolute top-full left-1/2 z-30 mt-1 flex -translate-x-1/2 flex-row items-center gap-3">
+            <div className="absolute top-full left-1/2 z-30 mt-[18px] flex -translate-x-1/2 flex-col items-center gap-3">
               <a
                 href="#about"
                 data-hero-scroll
