@@ -8,8 +8,8 @@ import { portfolio } from "@/data/portfolio";
 const HERO_IMAGE = {
   src: "/images/sriram-robot.jpg",
   alt: "Sriram Kumar B cybernetic matte black and brushed gold humanoid robot portrait",
-  /** Pixel-measured exact center of chest reactor in 1344x756 (16:9) image */
-  corePos: "left-[70.98%] top-[83.75%]",
+  /** Exact center of bright circular reactor (885..1019 x 578..713) in 1344x756 image */
+  corePos: "left-[70.83%] top-[85.38%]",
 };
 
 export function Hero() {
@@ -192,10 +192,10 @@ export function Hero() {
             className="h-full w-full object-fill opacity-95 transition-opacity duration-500"
           />
 
-          {/* Automatic Chest Arc Reactor — Single Shared Parent Locked to 1344x756 Image */}
+          {/* Automatic Chest Arc Reactor — Wrapper size equals ONLY the circle so -translate-y-1/2 is EXACT */}
           <div
             data-hero-reactor
-            className={`pointer-events-auto absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center ${current.corePos}`}
+            className={`pointer-events-auto absolute z-20 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px] ${current.corePos}`}
           >
             {/* Shared Circle Stage: Outer Ring & Inner Orb share exact 50%/50% center */}
             <button
@@ -203,32 +203,32 @@ export function Hero() {
               onClick={() => setReactorOpen((prev) => !prev)}
               aria-label="Open Sriram Kumar holographic profile"
               aria-expanded={reactorOpen}
-              className="group relative flex h-[100px] w-[100px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+              className="group relative h-full w-full rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2d06b]"
             >
               {/* Auto Double-Tap Shockwave Ring 1 */}
               <span
                 data-tap-ring
                 data-tap-ring-1
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f2d06b] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f2d06b]"
               />
               {/* Auto Double-Tap Shockwave Ring 2 */}
               <span
                 data-tap-ring
                 data-tap-ring-2
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#fff0b3] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#fff0b3]"
               />
               {/* Energy Flash */}
               <span
                 data-energy-flash
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[120px] w-[120px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)] md:h-[150px] md:w-[150px] lg:h-[180px] lg:w-[180px]"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,244,196,0.9)_0%,rgba(212,175,55,0.45)_40%,transparent_72%)]"
               />
               {/* Outer Dotted Golden Ring: 100px mobile / 130px tablet / 160px desktop */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[100px] w-[100px] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full border-2 border-dotted border-[#f2d06b]/90 bg-[#d4af37]/5 shadow-[0_0_40px_rgba(212,175,55,0.45),inset_0_0_24px_rgba(242,208,107,0.3)] [animation-duration:3.5s] md:h-[130px] md:w-[130px] lg:h-[160px] lg:w-[160px]"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full border-2 border-dotted border-[#f2d06b]/90 bg-[#d4af37]/5 shadow-[0_0_40px_rgba(212,175,55,0.45),inset_0_0_24px_rgba(242,208,107,0.3)] [animation-duration:3.5s]"
               />
               {/* Inner Glowing Yellow Orb: 22px mobile / 26px tablet / 32px desktop */}
               <span
@@ -238,8 +238,8 @@ export function Hero() {
               />
             </button>
 
-            {/* Vertically aligned SCROLL DOWN + CORE ONLINE */}
-            <div className="mt-3 flex flex-col items-center gap-2">
+            {/* Positioned BELOW wrapper with absolute top-full so it NEVER shifts circle center */}
+            <div className="absolute top-full left-1/2 mt-5 flex -translate-x-1/2 flex-col items-center gap-3">
               <a
                 href="#about"
                 data-hero-scroll
